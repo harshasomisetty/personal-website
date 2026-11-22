@@ -1,7 +1,7 @@
 ---
 import PassportCard from '@/components/PassportCard.astro';
 import Base from '@/layouts/Base.astro';
-import { bio, business, featuredPosts, hook, linkGroups, projects, roles } from '@/site';
+import { bio, business, featuredPosts, hook, projects, roles, socials, storyLabel } from '@/site';
 import { getCollection } from 'astro:content';
 
 const all = await getCollection('blog');
@@ -12,56 +12,55 @@ const posts = featuredPosts.map((id) => {
 });
 const monthYear = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const external = (href: string) => !href.startsWith('/');
 const heading = 'font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500';
 ---
 
 <Base>
   <div class="w-full max-w-[520px] mx-auto">
-    <section>
-      <div class="flex items-center gap-4">
+    <section class="hero">
+      <div class="flex items-center gap-3">
         <img
           src="/avatar-400.jpg"
           alt={business.founder}
-          width="64"
-          height="64"
-          class="rounded-full size-16 object-cover"
+          width="44"
+          height="44"
+          class="rounded-full size-11 object-cover"
         />
         <div>
-          <h1 class="font-semibold text-2xl tracking-tight">{business.founder}</h1>
-          <p class="mt-0.5 font-mono text-xs text-neutral-500">{roles.join(' · ')}</p>
+          <h1 class="font-semibold text-[17px] leading-tight tracking-tight">{business.founder}</h1>
+          <p class="mt-0.5 font-mono text-[11px] text-neutral-500">{roles.join(' · ')}</p>
         </div>
       </div>
-      <div class="mt-5 space-y-2 text-[15px] font-light text-neutral-300 leading-relaxed">
+
+      <div class="mt-10 space-y-1.5 text-[15px] text-neutral-400 leading-relaxed sm:mt-14">
         {bio.map((line) => <p>{line}</p>)}
       </div>
-      <p class="mt-3 text-base">{hook}</p>
+      <p class="mt-4 font-semibold leading-[1.1] tracking-[-0.025em] text-balance text-[clamp(1.45rem,6vw,1.9rem)]">
+        {hook}
+      </p>
 
-      <dl class="mt-6 grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-2 text-[15px]">
+      <a
+        href={`/blog/${posts[0].id}`}
+        class="group mt-7 inline-flex items-baseline gap-2 font-mono text-[13px] text-amber-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
+      >
+        <span class="underline underline-offset-[6px] decoration-amber-500/40 transition-colors group-hover:decoration-amber-500">
+          {storyLabel}
+        </span>
+        <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+      </a>
+
+      <nav aria-label="Elsewhere" class="mt-10 grid grid-cols-4 gap-y-2 text-sm text-neutral-500 sm:flex sm:justify-between">
         {
-          linkGroups.map(({ title, links }) => (
-            <>
-              <dt class="pt-1 font-mono text-[11px] uppercase tracking-widest text-neutral-500">{title}</dt>
-              <dd class="flex flex-wrap gap-x-4 gap-y-1">
-                {links.map(({ title, href }) => (
-                  <a
-                    href={href}
-                    {...(external(href) && { target: '_blank', rel: 'noopener noreferrer' })}
-                    class="text-neutral-200 underline underline-offset-4 decoration-neutral-600 transition-colors hover:decoration-neutral-200"
-                  >
-                    {title}
-                  </a>
-                ))}
-              </dd>
-            </>
+          socials.map(({ title, href }) => (
+            <a href={href} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-neutral-100">
+              {title}
+            </a>
           ))
         }
-        <dt class="pt-1 font-mono text-[11px] uppercase tracking-widest text-neutral-500">Email</dt>
-        <dd class="text-neutral-400">{business.emailText}</dd>
-      </dl>
+      </nav>
     </section>
 
-    <section class="mt-12">
+    <section class="mt-14">
       <h2 class={`mb-4 ${heading}`}>Travel</h2>
       <PassportCard />
     </section>
@@ -111,5 +110,23 @@ const heading = 'font-mono text-xs font-semibold uppercase tracking-[0.16em] tex
         }
       </ul>
     </section>
+
+    <p class="mt-12 font-mono text-xs text-neutral-500">{business.emailText}</p>
   </div>
 </Base>
+
+<style>
+  /* The hero parts rise in one after the other; the question is the last and slowest. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > * {
+      animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero > :nth-child(2) { animation-delay: 0.08s; }
+    .hero > :nth-child(3) { animation-delay: 0.3s; animation-duration: 0.9s; }
+    .hero > :nth-child(4) { animation-delay: 0.65s; }
+    .hero > :nth-child(5) { animation-delay: 0.75s; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+</style>

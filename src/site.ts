@@ -1,9 +1,11 @@
 // Home page bio and the question under it; together they are the default meta description.
 export const bio = [
   'I thought societal success was all that mattered.',
-  'So I taught myself to code at 15, triple majored in Math, CS, and Stats at 20, semi-retired at 22, and finished my bucket list at 24.',
+  "But teaching myself to code at 15, triple majoring in Math, CS, and Stats at 20, semi-retiring at 22, and finishing my bucket list at 24 wasn't enough.",
 ];
-export const hook = 'But what comes next?';
+export const hook = 'So what comes next?';
+// Amber link under the question on the home page; it opens the first post in featuredPosts.
+export const storyLabel = 'My story';
 // Small line under the name on the home page.
 export const roles = ['builder', 'seeker', 'explorer'];
 // Posts on the home page, in this order (file names in content/blog). /blog lists all posts.
@@ -28,32 +30,15 @@ export const facebookDomainVerification = [
   'uaiupa3wadsils21q6cn8ndl248prf',
 ];
 
-// Home page link groups. Links that start with "/" stay on this site; the others open a new tab.
-export const linkGroups = [
-  {
-    title: 'Watch',
-    links: [
-      { title: 'Instagram', href: 'https://www.instagram.com/harshasomisetty' },
-      { title: 'TikTok', href: 'https://www.tiktok.com/@harshasomisetty7' },
-      { title: 'YouTube', href: 'https://www.youtube.com/@harshasomisetty' },
-    ],
-  },
-  {
-    title: 'Read',
-    links: [
-      { title: 'Blog', href: '/blog' },
-      { title: 'Substack', href: 'https://substack.com/@harshasomisetty' },
-      { title: 'X', href: 'https://www.x.com/HarshaSomisetty' },
-    ],
-  },
-  {
-    title: 'Work',
-    links: [
-      { title: 'Projects', href: '/projects' },
-      { title: 'LinkedIn', href: 'https://www.linkedin.com/in/harshasomisetty' },
-      { title: 'GitHub', href: 'https://www.github.com/harshasomisetty' },
-    ],
-  },
+// Home page link row, in this order. All of them open a new tab.
+export const socials = [
+  { title: 'Instagram', href: 'https://www.instagram.com/harshasomisetty' },
+  { title: 'X', href: 'https://www.x.com/HarshaSomisetty' },
+  { title: 'YouTube', href: 'https://www.youtube.com/@harshasomisetty' },
+  { title: 'Substack', href: 'https://substack.com/@harshasomisetty' },
+  { title: 'TikTok', href: 'https://www.tiktok.com/@harshasomisetty7' },
+  { title: 'LinkedIn', href: 'https://www.linkedin.com/in/harshasomisetty' },
+  { title: 'GitHub', href: 'https://www.github.com/harshasomisetty' },
 ];
 
 // summary = the one-line description on the home page and /projects; tech = /projects only.
