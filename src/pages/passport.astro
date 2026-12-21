@@ -480,7 +480,11 @@ const highlight =
                           </p>
                           {visits.length > 0 && (
                             <p class="mt-1 font-mono text-[11px] text-amber-500/80">
-                              {visits.map((v) => `${v.when} ${v.year}`).join(' · ')}
+                              {/* More than 5 trips: only the latest and the first (trips are newest first).
+                                  India too: I went there many more times than the photos record. */}
+                              {visits.length > 5 || p.name === 'India'
+                                ? `Latest ${visits[0].when} ${visits[0].year} · First ${visits.at(-1)!.when} ${visits.at(-1)!.year}`
+                                : visits.map((v) => `${v.when} ${v.year}`).join(' · ')}
                             </p>
                           )}
                           {subs.length > 0 && (
