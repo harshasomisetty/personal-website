@@ -42,7 +42,7 @@ export const places: Place[] = [
   { name: 'Italy', id: '380', flag: '🇮🇹', region: 'Europe', cities: ['Rome', 'Milan', 'Venice'] },
   { name: 'Norway', id: '578', flag: '🇳🇴', region: 'Europe', cities: ['Oslo', 'Flåm'] },
   { name: 'Svalbard', id: '744', flag: '🇸🇯', region: 'Europe', territory: 'Norway', iso2: 'SJ', note: 'Arctic', dot: [16.0, 78.2] },
-  { name: 'Finland', id: '246', flag: '🇫🇮', region: 'Europe', cities: ['Helsinki'] },
+  { name: 'Finland', id: '246', flag: '🇫🇮', region: 'Europe', cities: ['Helsinki', 'Rovaniemi'] },
   { name: 'Turkey', id: '792', flag: '🇹🇷', region: 'Asia', cities: ['Istanbul'] },
   { name: 'United Arab Emirates', id: '784', flag: '🇦🇪', region: 'Asia', cities: ['Dubai', 'Abu Dhabi'] },
   { name: 'India', id: '356', flag: '🇮🇳', region: 'Asia', cities: ['Delhi', 'Varanasi', 'Kolkata', 'Ahmedabad', 'Mumbai', 'Hyderabad', 'Tirupati', 'Chennai', 'Madurai', 'Tiruchendur', 'Kochi', 'Bangalore', 'Kerala', 'Ladakh', 'Rameswaram', 'Kanchipuram'] },
@@ -109,6 +109,8 @@ export const trips: { when: string; year: number; places: string[] }[] = [
   { year: 2026, when: 'Aug – Sep', places: ['Indonesia'] },
   { year: 2026, when: 'Sep – Oct', places: ['India'] },
   { year: 2026, when: 'Nov', places: ['Puerto Rico'] },
+  { year: 2026, when: 'Dec', places: ['India'] },
+  { year: 2026, when: 'Dec', places: ['Finland'] },
 ].reverse();
 
 // Travel that Flighty does not have, for the route replay on /passport: the place lights up on
